@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreador de Geolocalización</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="top-panel">
+            <div class="header-info">
+                <h3>Rastreador GPS</h3>
+                <div class="status-indicator">
+                    Estado: <span id="status">Inactivo</span> |
+                    Puntos: <span id="point-count">0</span> |
+                    <span id="last-saved">Sin guardar</span>
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <div class="settings-group">
+                    <label for="frequency">Frecuencia:</label>
+                    <select id="frequency" class="form-control compact">
+                        <option value="300000">5 min</option>
+                        <option value="600000">10 min</option>
+                        <option value="900000" selected>15 min</option>
+                        <option value="1800000">30 min</option>
+                        <option value="3600000">1 h</option>
+                        <option value="7200000">2 h</option>
+                        <option value="14400000">4 h</option>
+                    </select>
+                </div>
+
+                <div class="actions-group">
+                    <button id="manual-save" class="btn secondary">Guardar Ahora</button>
+                    <button id="toggle-tracking" class="btn primary">Iniciar</button>
+                    <button id="clear-history" class="btn danger">Borrar</button>
+                    <button id="export-data" class="btn secondary">Exportar</button>
+                </div>
+            </div>
+
+            <div class="current-coords">
+                Lat: <span id="lat">-</span> Lng: <span id="lng">-</span>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <div class="points-list-container">
+                <h4>Historial de Puntos</h4>
+                <div class="table-wrapper">
+                    <table id="points-table">
+                        <thead>
+                            <tr>
+                                <th>Hora</th>
+                                <th>Latitud</th>
+                                <th>Longitud</th>
+                            </tr>
+                        </thead>
+                        <tbody id="points-body">
+                            <!-- Rows will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="map-wrapper" id="map-wrapper">
+                <div class="map-header">
+                    <h4>Mapa</h4>
+                    <button id="expand-map" class="btn small">Ampliar Mapa</button>
+                </div>
+                <div id="map"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

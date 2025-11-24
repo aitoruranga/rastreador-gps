@@ -1,0 +1,300 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    height: 100%;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    overflow: hidden;
+    /* Prevent body scroll, handle in containers */
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Top Panel */
+.top-panel {
+    padding: 15px 20px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    z-index: 10;
+}
+
+.header-info h3 {
+    margin: 0 0 5px 0;
+    color: #2c3e50;
+    font-size: 18px;
+}
+
+.status-indicator {
+    font-size: 13px;
+    color: #666;
+}
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.settings-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.settings-group label {
+    font-size: 13px;
+    color: #555;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #2c3e50;
+    background-color: white;
+}
+
+.form-control.compact {
+    padding: 6px;
+    font-size: 13px;
+    width: auto;
+}
+
+.actions-group {
+    display: flex;
+    gap: 8px;
+}
+
+.current-coords {
+    font-family: monospace;
+    font-size: 12px;
+    background: #f8f9fa;
+    padding: 5px 10px;
+    border-radius: 4px;
+    color: #444;
+}
+
+/* Main Content */
+.content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 15px;
+    gap: 15px;
+}
+
+/* Points List */
+.points-list-container {
+    flex: 1;
+    /* Takes available space */
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 150px;
+    max-height: 40%;
+    /* Limit height so map is visible */
+}
+
+.points-list-container h4 {
+    padding: 10px 15px;
+    margin: 0;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #555;
+}
+
+.table-wrapper {
+    flex: 1;
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 8px 15px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+th {
+    background: #fff;
+    position: sticky;
+    top: 0;
+    font-weight: 600;
+    color: #666;
+}
+
+/* Map Area */
+.map-wrapper {
+    flex: 2;
+    /* Takes more space than list */
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.map-header {
+    padding: 8px 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.map-header h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+}
+
+#map {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Expanded Map State */
+.map-wrapper.expanded {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2000;
+    border-radius: 0;
+    border: none;
+}
+
+.map-wrapper.expanded .map-header {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 4px;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 2001;
+    width: auto;
+}
+
+.map-wrapper.expanded .map-header h4 {
+    display: none;
+    /* Hide title in expanded mode */
+}
+
+/* Buttons */
+.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.btn.small {
+    padding: 4px 8px;
+    font-size: 11px;
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn.small:hover {
+    background: #d0d0d0;
+}
+
+.primary {
+    background-color: #3498db;
+    color: white;
+}
+
+.primary:hover {
+    background-color: #2980b9;
+}
+
+.primary.active {
+    background-color: #e74c3c;
+}
+
+.primary.active:hover {
+    background-color: #c0392b;
+}
+
+.danger {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.danger:hover {
+    background-color: #7f8c8d;
+}
+
+.secondary {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.secondary:hover {
+    background-color: #27ae60;
+}
+
+#status {
+    font-weight: bold;
+    color: #7f8c8d;
+}
+
+#status.active {
+    color: #e74c3c;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
